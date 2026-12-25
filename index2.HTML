@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Barışma Mektubu</title>
+    <style>
+        :root {
+            --ink: #3d2634;
+            --muted: #765d70;
+            --cream: #fff8f5;
+            --rose: #dc6d78;
+            --rose-dark: #b94d60;
+            --peach: #f6b5a7;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 15%, rgba(246, 181, 167, .42), transparent 27%),
+                radial-gradient(circle at 88% 82%, rgba(220, 109, 120, .18), transparent 25%),
+                var(--cream);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .18;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+        }
+
+        .page {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            padding: 32px 18px;
+        }
+
+        .card {
+            position: relative;
+            width: min(640px, 100%);
+            padding: clamp(32px, 7vw, 64px);
+            overflow: hidden;
+            text-align: center;
+            background: rgba(255, 255, 255, .86);
+            border: 1px solid rgba(185, 77, 96, .13);
+            border-radius: 32px;
+            box-shadow: 0 24px 70px rgba(99, 56, 73, .16);
+            backdrop-filter: blur(12px);
+        }
+
+        .card::before,
+        .card::after {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            filter: blur(1px);
+            z-index: -1;
+        }
+
+        .card::before {
+            top: -70px;
+            left: -55px;
+            background: rgba(246, 181, 167, .32);
+        }
+
+        .card::after {
+            right: -65px;
+            bottom: -75px;
+            background: rgba(220, 109, 120, .17);
+        }
+
+        .heart {
+            display: inline-grid;
+            place-items: center;
+            width: 82px;
+            height: 82px;
+            margin-bottom: 18px;
+            color: var(--white);
+            font-size: 38px;
+            background: linear-gradient(145deg, var(--rose), var(--rose-dark));
+            border-radius: 28px;
+            box-shadow: 0 13px 30px rgba(185, 77, 96, .26);
+            transform: rotate(-4deg);
+            animation: pulse 2.2s ease-in-out infinite;
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            color: var(--rose-dark);
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 520px;
+            margin: 0 auto 18px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.15rem, 8vw, 4rem);
+            font-weight: 500;
+            line-height: 1.08;
+            letter-spacing: -.04em;
+        }
+
+        .message {
+            max-width: 520px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: clamp(1rem, 3vw, 1.14rem);
+            line-height: 1.75;
+        }
+
+        .message strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 170px;
+            margin: 28px auto;
+            color: var(--rose);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--peach));
+        }
+
+        .divider::after {
+            background: linear-gradient(90deg, var(--peach), transparent);
+        }
+
+        .question {
+            margin: 0 0 24px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.35rem, 5vw, 1.8rem);
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            min-height: 54px;
+        }
+
+        button {
+            border: 0;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .primary,
+        .secondary {
+            min-width: 150px;
+            padding: 14px 24px;
+            border-radius: 999px;
+            font-weight: 750;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .primary {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            box-shadow: 0 10px 24px rgba(185, 77, 96, .24);
+        }
+
+        .secondary {
+            color: var(--rose-dark);
+            background: #fbe9e5;
+        }
+
+        .actions .secondary {
+            min-width: 72px;
+            padding: 9px 15px;
+            font-size: .82rem;
+        }
+
+        .primary:hover,
+        .secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        .primary:hover {
+            box-shadow: 0 14px 32px rgba(185, 77, 96, .34);
+        }
+
+        .primary:focus-visible,
+        .secondary:focus-visible {
+            outline: 3px solid rgba(220, 109, 120, .32);
+            outline-offset: 3px;
+        }
+
+        .result {
+            display: none;
+            max-width: 500px;
+            margin: 24px auto 0;
+            padding: 16px 20px;
+            color: #7a3846;
+            background: #fff1ed;
+            border-radius: 18px;
+            line-height: 1.6;
+            animation: reveal .45s ease both;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .music {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 26px;
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        audio {
+            width: 220px;
+            height: 34px;
+        }
+
+        .petal {
+            position: fixed;
+            top: -30px;
+            z-index: 20;
+            width: 12px;
+            height: 18px;
+            pointer-events: none;
+            background: var(--peach);
+            border-radius: 100% 0 100% 0;
+            animation: fall linear forwards;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: rotate(-4deg) scale(1); }
+            50% { transform: rotate(-4deg) scale(1.07); }
+        }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translate3d(var(--drift), 110vh, 0) rotate(540deg);
+                opacity: .2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                border-radius: 24px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .primary,
+            .secondary {
+                width: 100%;
+            }
+
+            .actions .secondary {
+                width: auto;
+                min-width: 72px;
+                align-self: center;
+            }
+
+            audio {
+                width: 200px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="card" aria-labelledby="title">
+            <div class="heart" aria-hidden="true">♥</div>
+            <p class="eyebrow">fıstığıma</p>
+            <h1 id="title">sevgilim<br>özür dilerim.</h1>
+
+            <p class="message">
+                yavrum, küstüğümüz için üzgünüm. Kırgınsın bana biliyorum ama bu daha fazla uzamasın
+                <strong>seni çoooook özledim fıstıkkk</strong> 
+                Bazen kelimeleri doğru seçemiyorum ama hislerim çok net:
+                seni düşünmek senle olmak senle konuşmak
+                 beni mutlu ediyor ve seni kaybetmek istemiyorum.
+            </p>
+
+            <div class="divider" aria-hidden="true">♥</div>
+
+            <p class="question">barışalım mı?</p>
+
+            <div class="actions">
+                <button class="primary" id="yesButton" type="button">Evet, barışalım ♥</button>
+                <button class="secondary" id="maybeButton" type="button">Hayır</button>
+            </div>
+
+            <div class="result" id="result" role="status" aria-live="polite"></div>
+
+            <div class="music">
+                <span aria-hidden="true">♫</span>
+                <audio id="backgroundMusic" autoplay muted loop playsinline preload="auto">
+                    <source src="Makar_-_Tr_nen_Music_Video_(mp3.pm).mp3" type="audio/mpeg">
+                    Tarayıcınız ses oynatmayı desteklemiyor.
+                </audio>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const yesButton = document.getElementById("yesButton");
+        const maybeButton = document.getElementById("maybeButton");
+        const result = document.getElementById("result");
+        const backgroundMusic = document.getElementById("backgroundMusic");
+
+        backgroundMusic.volume = 0.65;
+
+        backgroundMusic.play().catch((error) => {
+            console.warn("Şarkı otomatik başlatılamadı:", error);
+        });
+
+        function enableSound() {
+            backgroundMusic.muted = false;
+            backgroundMusic.play().catch((error) => {
+                console.warn("Şarkının sesi açılamadı:", error);
+            });
+        }
+
+        document.addEventListener("pointerdown", enableSound, { once: true });
+        document.addEventListener("keydown", enableSound, { once: true });
+
+        function showResult(message) {
+            result.textContent = message;
+            result.classList.add("show");
+        }
+
+        function createPetals() {
+            const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (prefersReducedMotion) return;
+
+            for (let i = 0; i < 34; i += 1) {
+                const petal = document.createElement("span");
+                petal.className = "petal";
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.animationDuration = `${2.8 + Math.random() * 2.4}s`;
+                petal.style.animationDelay = `${Math.random() * .7}s`;
+                petal.style.setProperty("--drift", `${-90 + Math.random() * 180}px`);
+                petal.style.opacity = `${.45 + Math.random() * .45}`;
+                document.body.appendChild(petal);
+                petal.addEventListener("animationend", () => petal.remove());
+            }
+        }
+
+        yesButton.addEventListener("click", () => {
+            sessionStorage.setItem("musicAllowed", "true");
+            window.location.href = "baristik.html";
+        });
+
+        maybeButton.addEventListener("click", () => {
+            window.location.href = "ozur.html";
+        });
+    </script>
+</body>
+</html>
